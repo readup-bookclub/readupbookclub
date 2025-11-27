@@ -1,0 +1,519 @@
+import React, { useState, useEffect } from 'react';
+import { Menu, X, BookOpen, Users, Calendar, MessageCircle, ArrowRight, ChevronDown, Sparkles, Heart, Coffee } from 'lucide-react';
+
+export default function ReadupBookClub() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [activeTestimonial, setActiveTestimonial] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveTestimonial((prev) => (prev + 1) % testimonials.length);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const scrollToSection = (id) => {
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+      setIsMenuOpen(false);
+    }
+  };
+
+  const testimonials = [
+    { name: "Sarah M.", text: "READUP transformed my reading life. I've discovered authors I never would have found on my own!", book: "Currently Reading: The Midnight Library" },
+    { name: "James K.", text: "The community is incredible. Everyone is so passionate and the discussions are always thoughtful.", book: "Just Finished: Project Hail Mary" },
+    { name: "Maria L.", text: "I love that there's no pressure. Bring what you're reading, share what you want. It's perfect.", book: "Currently Reading: Educated" }
+  ];
+
+  const books = [
+    { title: "Fantasy", genre: "The Night Circus", color: "from-purple-600 to-pink-600", image: "https://images.unsplash.com/photo-1618609378039-b572f64c5b42?w=400&q=80" },
+    { title: "Self-Help", genre: "Atomic Habits", color: "from-blue-600 to-cyan-600", image: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&q=80" },
+    { title: "Mystery", genre: "Where the Crawdads Sing", color: "from-green-600 to-teal-600", image: "https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=400&q=80" },
+    { title: "Thriller", genre: "The Silent Patient", color: "from-red-600 to-orange-600", image: "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400&q=80" },
+    { title: "Non-Fiction", genre: "Sapiens", color: "from-indigo-600 to-purple-600", image: "https://images.unsplash.com/photo-1526243741027-444d633d7365?w=400&q=80" },
+    { title: "Romance", genre: "The Seven Husbands", color: "from-pink-600 to-rose-600", image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400&q=80" },
+    { title: "Sci-Fi", genre: "Project Hail Mary", color: "from-cyan-600 to-blue-600", image: "https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=400&q=80" },
+    { title: "Biography", genre: "Educated", color: "from-amber-600 to-orange-600", image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&q=80" },
+    { title: "Horror", genre: "The Shining", color: "from-gray-700 to-red-700", image: "https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=400&q=80" },
+    { title: "Poetry", genre: "Milk and Honey", color: "from-rose-600 to-pink-600", image: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=400&q=80" },
+    { title: "History", genre: "1776", color: "from-yellow-700 to-amber-600", image: "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=400&q=80" },
+    { title: "Philosophy", genre: "Meditations", color: "from-slate-600 to-purple-600", image: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=400&q=80" },
+    { title: "Young Adult", genre: "The Hunger Games", color: "from-orange-600 to-red-600", image: "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400&q=80" },
+    { title: "Manga", genre: "One Piece", color: "from-blue-500 to-cyan-500", image: "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=400&q=80" },
+    { title: "Classics", genre: "Pride & Prejudice", color: "from-emerald-600 to-teal-600", image: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&q=80" },
+    { title: "Business", genre: "Rich Dad Poor Dad", color: "from-green-700 to-emerald-600", image: "https://images.unsplash.com/photo-1592496431122-2349e0fbc666?w=400&q=80" }
+  ];
+
+  const galleryImages = [
+    { url: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=800&q=80", alt: "Beautiful collection of books" },
+    { url: "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=800&q=80", alt: "Reading community - view from behind" },
+    { url: "https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=800&q=80", alt: "Cozy book club gathering" },
+    { url: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=800&q=80", alt: "Books on wooden table" },
+    { url: "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=800&q=80", alt: "People reading together - overhead view" },
+    { url: "https://images.unsplash.com/photo-1526243741027-444d633d7365?w=800&q=80", alt: "Stack of colorful books" }
+  ];
+
+  const faqs = [
+    { q: "How do I join READUP?", a: "Email cholemorgangrace@gmail.com or dmichaelallend@gmail.com and we'll send you the private Discord invite link!" },
+    { q: "Is this group really private?", a: "Yes! READUP is an exclusive community. All meeting details, discussions, and resources are only available in our private Discord server." },
+    { q: "Where do I get the Discord link?", a: "The Discord link is only shared via email to approved members. Reach out to cholemorgangrace@gmail.com or dmichaelallend@gmail.com to request access." },
+    { q: "Do I need to read assigned books?", a: "No! That's what makes READUP special. Read whatever you want - fiction, non-fiction, manga, poetry. Just bring your current book and your thoughts." },
+    { q: "What genres are welcome?", a: "All genres! Fantasy, thriller, romance, self-help, sci-fi, biography, classics, horror, poetry, manga, young adult - we celebrate all types of reading." },
+    { q: "How often do you meet?", a: "We meet weekly. Exact times and any schedule changes are posted in our private Discord server." },
+    { q: "What happens at meetings?", a: "Casual discussions about what we're reading, book recommendations, coffee/tea, and great conversations. No presentations or pressure!" },
+    { q: "Can I bring a friend?", a: "Friends are welcome! Just have them email us first so we can send them the Discord invite and keep our community organized." },
+    { q: "Is there a membership fee?", a: "READUP is completely free. We're all about the love of reading, not profit." },
+    { q: "What if I'm a slow reader?", a: "Perfect! There's no reading pace requirement. Some of us finish a book a week, others take months. All speeds welcome!" }
+  ];
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 text-white">
+      {/* Navigation */}
+      <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'bg-slate-900/95 backdrop-blur-lg shadow-2xl' : 'bg-transparent'}`}>
+        <div className="max-w-7xl mx-auto px-6 py-4">
+          <div className="flex justify-between items-center">
+            <div className="flex items-center space-x-3 group cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+              <div className="relative">
+                <BookOpen className="w-10 h-10 text-purple-400 transform group-hover:rotate-12 transition-transform duration-300" />
+                <Sparkles className="w-4 h-4 text-yellow-400 absolute -top-1 -right-1 animate-pulse" />
+              </div>
+              <span className="text-3xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">READUP</span>
+            </div>
+            
+            {/* Desktop Menu */}
+            <div className="hidden md:flex space-x-8">
+              {['about', 'how-it-works', 'schedule', 'gallery', 'faq'].map((item) => (
+                <button
+                  key={item}
+                  onClick={() => scrollToSection(item)}
+                  className="text-gray-300 hover:text-purple-400 transition-all duration-300 hover:scale-110 font-medium capitalize"
+                >
+                  {item.replace('-', ' ')}
+                </button>
+              ))}
+              <button
+                onClick={() => scrollToSection('contact')}
+                className="bg-gradient-to-r from-purple-500 to-pink-500 px-6 py-2 rounded-full hover:shadow-lg hover:shadow-purple-500/50 transition-all duration-300 hover:scale-105 font-semibold"
+              >
+                Join Now
+              </button>
+            </div>
+
+            {/* Mobile Menu Button */}
+            <button className="md:hidden" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+              {isMenuOpen ? <X className="w-7 h-7" /> : <Menu className="w-7 h-7" />}
+            </button>
+          </div>
+
+          {/* Mobile Menu */}
+          {isMenuOpen && (
+            <div className="md:hidden mt-6 pb-6 space-y-4 animate-in fade-in slide-in-from-top duration-300">
+              {['about', 'how-it-works', 'schedule', 'gallery', 'faq', 'contact'].map((item) => (
+                <button
+                  key={item}
+                  onClick={() => scrollToSection(item)}
+                  className="block w-full text-left text-gray-300 hover:text-purple-400 transition-colors py-2 capitalize"
+                >
+                  {item.replace('-', ' ')}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <div className="absolute inset-0 overflow-hidden">
+          {[...Array(20)].map((_, i) => (
+            <div
+              key={i}
+              className="absolute text-6xl opacity-5 animate-float"
+              style={{
+                left: `${Math.random() * 100}%`,
+                top: `${Math.random() * 100}%`,
+                animationDelay: `${Math.random() * 5}s`,
+                animationDuration: `${15 + Math.random() * 10}s`
+              }}
+            >
+              📚
+            </div>
+          ))}
+        </div>
+
+        <div className="relative z-10 text-center px-6 max-w-5xl mx-auto">
+          <div className="animate-in fade-in slide-in-from-bottom duration-1000">
+            <h1 className="text-6xl md:text-8xl font-bold mb-6 bg-gradient-to-r from-purple-400 via-pink-400 to-purple-400 bg-clip-text text-transparent animate-gradient">
+              Welcome to READUP
+            </h1>
+            <p className="text-2xl md:text-3xl text-gray-300 mb-4">A Private Book Club Community</p>
+            <p className="text-xl text-gray-400 mb-12 max-w-3xl mx-auto">
+              No assigned reading. No pressure. Just passionate readers sharing their current books in our exclusive Discord community.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
+              <button
+                onClick={() => scrollToSection('contact')}
+                className="group bg-gradient-to-r from-purple-500 to-pink-500 px-10 py-5 rounded-full text-xl font-bold hover:shadow-2xl hover:shadow-purple-500/50 transition-all duration-300 hover:scale-110 flex items-center space-x-3"
+              >
+                <span>Request Discord Invite</span>
+                <ArrowRight className="w-6 h-6 group-hover:translate-x-2 transition-transform" />
+              </button>
+              <button
+                onClick={() => scrollToSection('how-it-works')}
+                className="px-10 py-5 rounded-full text-xl font-bold border-2 border-purple-400 hover:bg-purple-400/20 transition-all duration-300 hover:scale-110"
+              >
+                Learn More
+              </button>
+            </div>
+          </div>
+          
+          <ChevronDown className="w-12 h-12 mx-auto mt-20 animate-bounce text-purple-400" />
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="py-24 px-6 relative overflow-hidden">
+        <div className="max-w-6xl mx-auto relative z-10">
+          <div className="text-center mb-16 animate-in fade-in slide-in-from-bottom duration-700">
+            <h2 className="text-5xl font-bold mb-6 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+              Reading, Reimagined
+            </h2>
+            <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+              READUP is an exclusive, private community for book lovers who want authentic connections without the constraints of traditional book clubs.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            {[
+              { icon: <BookOpen className="w-12 h-12" />, title: "Read What You Love", desc: "No assigned books. Bring whatever you're currently reading and share your experience.", color: "from-purple-500 to-pink-500" },
+              { icon: <Users className="w-12 h-12" />, title: "Private Community", desc: "Join our exclusive Discord server where all meetings and discussions happen. Email cholemorgangrace@gmail.com or dmichaelallend@gmail.com to request access.", color: "from-blue-500 to-cyan-500" }
+            ].map((item, idx) => (
+              <div
+                key={idx}
+                className="group bg-white/5 backdrop-blur-lg p-8 rounded-3xl border border-white/10 hover:border-purple-400/50 transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-purple-500/20 animate-in fade-in slide-in-from-bottom"
+                style={{ animationDelay: `${idx * 200}ms` }}
+              >
+                <div className={`bg-gradient-to-r ${item.color} w-20 h-20 rounded-2xl flex items-center justify-center mb-6 group-hover:rotate-12 transition-transform duration-300`}>
+                  {item.icon}
+                </div>
+                <h3 className="text-2xl font-bold mb-4">{item.title}</h3>
+                <p className="text-gray-400">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How It Works */}
+      <section id="how-it-works" className="py-24 px-6 bg-black/20">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-5xl font-bold mb-6 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+              How It Works
+            </h2>
+            <p className="text-xl text-gray-300">Four simple steps to join our community</p>
+          </div>
+
+          <div className="grid md:grid-cols-4 gap-8">
+            {[
+              { step: "01", title: "Get in Touch", desc: "Email cholemorgangrace@gmail.com or dmichaelallend@gmail.com to express interest", icon: <MessageCircle className="w-10 h-10" /> },
+              { step: "02", title: "Join Discord", desc: "Receive your private invite link via email to our exclusive server", icon: <Sparkles className="w-10 h-10" /> },
+              { step: "03", title: "Bring Your Book", desc: "Show up with whatever you're currently reading or tell us what author or book to feature", icon: <BookOpen className="w-10 h-10" /> },
+              { step: "04", title: "Connect & Share", desc: "Enjoy thoughtful discussions with fellow readers", icon: <Coffee className="w-10 h-10" /> }
+            ].map((item, idx) => (
+              <div
+                key={idx}
+                className="relative group animate-in fade-in slide-in-from-bottom"
+                style={{ animationDelay: `${idx * 150}ms` }}
+              >
+                <div className="bg-gradient-to-br from-purple-900/50 to-pink-900/50 backdrop-blur-lg p-8 rounded-3xl border-2 border-purple-400/30 hover:border-purple-400 transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-purple-500/30">
+                  <div className="text-6xl font-bold text-purple-400/20 mb-4">{item.step}</div>
+                  <div className="bg-gradient-to-r from-purple-500 to-pink-500 w-16 h-16 rounded-2xl flex items-center justify-center mb-4 group-hover:rotate-12 transition-transform duration-300">
+                    {item.icon}
+                  </div>
+                  <h3 className="text-2xl font-bold mb-3">{item.title}</h3>
+                  <p className="text-gray-400">{item.desc}</p>
+                </div>
+                {idx < 3 && (
+                  <ArrowRight className="hidden md:block absolute -right-4 top-1/2 transform -translate-y-1/2 w-8 h-8 text-purple-400 animate-pulse" />
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Schedule Section */}
+      <section id="schedule" className="py-24 px-6">
+        <div className="max-w-4xl mx-auto text-center">
+          <div className="animate-in fade-in slide-in-from-bottom duration-700">
+            <Calendar className="w-20 h-20 mx-auto mb-8 text-purple-400 animate-bounce" />
+            <h2 className="text-5xl font-bold mb-6 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+              Weekly Meetings
+            </h2>
+            <p className="text-2xl text-gray-300 mb-8">
+              We meet every week for casual book discussions
+            </p>
+            <div className="bg-gradient-to-br from-purple-900/50 to-pink-900/50 backdrop-blur-lg p-12 rounded-3xl border-2 border-purple-400/30 hover:border-purple-400 transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-purple-500/30">
+              <p className="text-xl text-gray-300 mb-6">
+                📅 <span className="font-bold text-white">Exact times and meeting details</span> are posted in our private Discord server
+              </p>
+              <p className="text-lg text-gray-400 mb-8">
+                Join Discord to stay updated on upcoming meetings, venue changes, and special events!
+              </p>
+              <button
+                onClick={() => scrollToSection('contact')}
+                className="bg-gradient-to-r from-purple-500 to-pink-500 px-8 py-4 rounded-full text-lg font-bold hover:shadow-2xl hover:shadow-purple-500/50 transition-all duration-300 hover:scale-110 inline-flex items-center space-x-2"
+              >
+                <span>Get Discord Access</span>
+                <ArrowRight className="w-5 h-5" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Currently Reading Carousel */}
+      <section className="py-24 px-6 bg-black/20 overflow-hidden">
+        <div className="max-w-6xl mx-auto text-center mb-16">
+          <h2 className="text-5xl font-bold mb-6 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+            What We're Reading
+          </h2>
+          <p className="text-xl text-gray-300">Books our members are currently enjoying</p>
+        </div>
+
+        <div className="relative">
+          <div className="flex space-x-6 animate-scroll">
+            {[...books, ...books].map((book, idx) => (
+              <div
+                key={idx}
+                className="flex-shrink-0 w-64 bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-lg rounded-2xl border border-white/20 hover:border-purple-400/50 transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-purple-500/30 overflow-hidden"
+              >
+                <div className="relative h-80 overflow-hidden">
+                  <img 
+                    src={book.image} 
+                    alt={book.title}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className={`absolute inset-0 bg-gradient-to-t ${book.color} opacity-40`}></div>
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <BookOpen className="w-20 h-20 text-white/90 drop-shadow-lg" />
+                  </div>
+                </div>
+                <div className="p-6">
+                  <h3 className="font-bold text-lg mb-2">{book.title}</h3>
+                  <p className="text-gray-400 text-sm">{book.genre}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="py-24 px-6">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-5xl font-bold mb-16 text-center bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+            What Members Say
+          </h2>
+          
+          <div className="relative bg-gradient-to-br from-purple-900/50 to-pink-900/50 backdrop-blur-lg p-12 rounded-3xl border-2 border-purple-400/30 min-h-[300px] flex items-center">
+            {testimonials.map((testimonial, idx) => (
+              <div
+                key={idx}
+                className={`absolute inset-12 transition-all duration-700 ${
+                  idx === activeTestimonial ? 'opacity-100 scale-100' : 'opacity-0 scale-95 pointer-events-none'
+                }`}
+              >
+                <div className="text-center">
+                  <p className="text-2xl text-gray-200 mb-6 italic">"{testimonial.text}"</p>
+                  <p className="text-purple-400 font-bold text-xl mb-2">{testimonial.name}</p>
+                  <p className="text-gray-400 text-sm">{testimonial.book}</p>
+                </div>
+              </div>
+            ))}
+            
+            <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 flex space-x-3">
+              {testimonials.map((_, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => setActiveTestimonial(idx)}
+                  className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                    idx === activeTestimonial ? 'bg-purple-400 w-8' : 'bg-purple-400/30 hover:bg-purple-400/60'
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Gallery */}
+      <section id="gallery" className="py-24 px-6 bg-black/20">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-5xl font-bold mb-16 text-center bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+            Our Community
+          </h2>
+          
+          <div className="grid md:grid-cols-3 gap-6">
+            {galleryImages.map((img, idx) => (
+              <div
+                key={idx}
+                className="group relative overflow-hidden rounded-3xl border-2 border-purple-400/30 hover:border-purple-400 transition-all duration-500 animate-in fade-in slide-in-from-bottom shadow-xl"
+                style={{ animationDelay: `${idx * 100}ms` }}
+              >
+                <img
+                  src={img.url}
+                  alt={img.alt}
+                  className="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-purple-900/90 via-purple-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6">
+                  <p className="text-white font-semibold text-lg transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">{img.alt}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section id="faq" className="py-24 px-6">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-5xl font-bold mb-16 text-center bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+            Frequently Asked Questions
+          </h2>
+          
+          <div className="space-y-6">
+            {faqs.map((faq, idx) => (
+              <details
+                key={idx}
+                className="group bg-white/5 backdrop-blur-lg p-6 rounded-2xl border border-white/10 hover:border-purple-400/50 transition-all duration-300 animate-in fade-in slide-in-from-bottom"
+                style={{ animationDelay: `${idx * 50}ms` }}
+              >
+                <summary className="cursor-pointer font-bold text-xl text-purple-400 flex justify-between items-center">
+                  {faq.q}
+                  <ChevronDown className="w-6 h-6 group-open:rotate-180 transition-transform duration-300" />
+                </summary>
+                <p className="mt-4 text-gray-300 leading-relaxed">{faq.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact/CTA */}
+      <section id="contact" className="py-24 px-6 bg-gradient-to-br from-purple-900/50 to-pink-900/50">
+        <div className="max-w-4xl mx-auto text-center">
+          <div className="animate-in fade-in slide-in-from-bottom duration-700">
+            <Sparkles className="w-20 h-20 mx-auto mb-8 text-yellow-400 animate-pulse" />
+            <h2 className="text-5xl font-bold mb-6">Ready to Join READUP?</h2>
+            <p className="text-2xl text-gray-300 mb-12">
+              Email us to receive your exclusive Discord invitation
+            </p>
+            
+            <div className="bg-white/10 backdrop-blur-lg p-12 rounded-3xl border-2 border-purple-400/30 hover:border-purple-400 transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-purple-500/30">
+              <p className="text-3xl font-bold mb-2">📧 cholemorgangrace@gmail.com</p>
+              <p className="text-2xl font-bold mb-4">📧 dmichaelallend@gmail.com</p>
+              <p className="text-gray-400 mb-8">Send us an email and we'll respond with your private Discord invite link!</p>
+              
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <a
+                  href="mailto:cholemorgangrace@gmail.com"
+                  className="inline-block bg-gradient-to-r from-purple-500 to-pink-500 px-10 py-4 rounded-full text-lg font-bold hover:shadow-2xl hover:shadow-purple-500/50 transition-all duration-300 hover:scale-110"
+                >
+                  Email Grace
+                </a>
+                <a
+                  href="mailto:dmichaelallend@gmail.com"
+                  className="inline-block bg-gradient-to-r from-blue-500 to-cyan-500 px-10 py-4 rounded-full text-lg font-bold hover:shadow-2xl hover:shadow-blue-500/50 transition-all duration-300 hover:scale-110"
+                >
+                  Email Michael
+                </a>
+              </div>
+            </div>
+            
+            <div className="mt-12 flex items-center justify-center space-x-4 text-gray-400">
+              <MessageCircle className="w-6 h-6" />
+              <p className="text-lg">All meeting details are shared exclusively on Discord</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-12 px-6 bg-black/40 text-center">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex items-center justify-center space-x-3 mb-6">
+            <BookOpen className="w-10 h-10 text-purple-400" />
+            <span className="text-3xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">READUP</span>
+          </div>
+          <p className="text-gray-400 mb-4">A Private Book Club Community</p>
+          <p className="text-gray-500 text-sm">© 2025 READUP. All rights reserved. • Built with ❤️ for readers</p>
+        </div>
+      </footer>
+
+      <style>{`
+        @keyframes gradient {
+          0%, 100% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+        }
+        
+        .animate-gradient {
+          background-size: 200% 200%;
+          animation: gradient 3s ease infinite;
+        }
+        
+        @keyframes float {
+          0%, 100% { transform: translateY(0px) rotate(0deg); }
+          50% { transform: translateY(-20px) rotate(10deg); }
+        }
+        
+        .animate-float {
+          animation: float linear infinite;
+        }
+        
+        @keyframes scroll {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-50%); }
+        }
+        
+        .animate-scroll {
+          animation: scroll 30s linear infinite;
+        }
+        
+        .animate-scroll:hover {
+          animation-play-state: paused;
+        }
+        
+        @keyframes in {
+          from {
+            opacity: 0;
+            transform: translateY(20px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        
+        .animate-in {
+          animation: in 0.6s ease-out forwards;
+        }
+        
+        details summary::-webkit-details-marker {
+          display: none;
+        }
+      `}</style>
+    </div>
+  );
+}
